@@ -1,17 +1,18 @@
 def cheapest_k(prices, k):
     # Trả về k giá thấp nhất, tăng dần, cho dải "Giá tốt".
     # Chỉ chạy k lượt Selection sort (không cần xếp hết list): sau k lượt, k giá thấp nhất ở đầu.
-    if k <= 0 or not prices:
+    if k <= 0:
         return []
     result = prices[:]
-    limit = min(k, len(result))
-    for i in range(limit):
+    if k > len(result):
+        k = len(result)
+    for i in range(k):
         min_index = i
         for j in range(i + 1, len(result)):
             if result[j] < result[min_index]:
                 min_index = j
         result[i], result[min_index] = result[min_index], result[i]
-    return result[:limit]
+    return result[:k]
 
 
 if __name__ == "__main__":
